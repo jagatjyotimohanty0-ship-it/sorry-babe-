@@ -1,9 +1,8 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
 <title>A Little Sorry For Snoor ❤️</title>
 
@@ -16,123 +15,145 @@
     box-sizing: border-box;
 }
 
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
+    width: 100%;
     min-height: 100vh;
-    background: linear-gradient(135deg,#ffeaf1,#f8e8f5,#eae6ff);
+    min-height: 100svh;
+    background: linear-gradient(140deg,#ffeaf1,#f8e8f5,#eae6ff);
     font-family: 'DM Sans',sans-serif;
+    color: #493342;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 24px 14px;
     overflow-x: hidden;
-    color: #493342;
+    position: relative;
 }
+
+/* Background */
 
 .blob {
     position: fixed;
-    width: 250px;
-    height: 250px;
+    width: 220px;
+    height: 220px;
     border-radius: 50%;
-    filter: blur(80px);
-    opacity: .55;
+    filter: blur(75px);
+    opacity: .45;
     pointer-events: none;
-    animation: blobMove 8s infinite alternate ease-in-out;
 }
 
 .b1 {
     background: #ffafd0;
-    top: -90px;
+    top: -80px;
     left: -80px;
 }
 
 .b2 {
     background: #c6aaff;
-    bottom: -90px;
+    bottom: -80px;
     right: -80px;
-    animation-delay: 2s;
 }
 
-@keyframes blobMove {
-    to { transform: translate(50px,40px) scale(1.2); }
-}
+/* Main card */
 
 .card {
     position: relative;
     z-index: 2;
-    max-width: 475px;
     width: 100%;
-    background: rgba(255,255,255,.82);
-    border: 1px solid white;
-    border-radius: 30px;
-    padding: 35px 26px;
+    max-width: 475px;
+    margin: auto;
+    background: rgba(255,255,255,.87);
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 26px;
+    padding: 30px 23px;
     text-align: center;
-    box-shadow: 0 20px 65px rgba(150,90,130,.16);
-    backdrop-filter: blur(20px);
-    overflow: hidden;
-    animation: appear .8s ease;
+    box-shadow: 0 15px 50px rgba(150,90,130,.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    animation: appear .7s ease;
 }
 
 @keyframes appear {
-    from {opacity:0;transform:translateY(25px);}
-    to {opacity:1;transform:translateY(0);}
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .top {
     font-size: 10px;
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
     color: #a56d8c;
     text-transform: uppercase;
-    margin-bottom: 27px;
+    margin-bottom: 25px;
     font-weight: 700;
 }
 
 .illustration {
-    font-size: 68px;
-    margin-bottom: 18px;
+    font-size: 60px;
+    margin-bottom: 17px;
     animation: float 3s ease-in-out infinite;
 }
 
 @keyframes float {
-    0%,100% {transform:translateY(0) rotate(-3deg);}
-    50% {transform:translateY(-12px) rotate(3deg);}
+    0%,100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-9px) rotate(3deg);
+    }
 }
 
 h1 {
     font-family: 'Playfair Display',serif;
-    font-size: 32px;
+    font-size: clamp(25px,7vw,32px);
     color: #a34e79;
     margin-bottom: 15px;
-    font-weight: 600;
+    line-height: 1.3;
 }
 
 .subtitle {
     font-size: 14px;
-    line-height: 1.95;
+    line-height: 1.9;
     color: #634a5b;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
+/* Buttons */
+
 button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    min-height: 48px;
     border: none;
     background: linear-gradient(110deg,#e982aa,#b18ae0);
     color: white;
-    padding: 14px 25px;
+    padding: 13px 22px;
     border-radius: 30px;
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: .3s;
-    box-shadow: 0 7px 22px #d99bc555;
-    animation: glow 3s infinite;
+    transition: transform .25s ease;
+    box-shadow: 0 7px 20px #d99bc555;
+    -webkit-tap-highlight-color: transparent;
 }
 
-button:hover {
-    transform: translateY(-4px) scale(1.04);
-}
-
-@keyframes glow {
-    50% {box-shadow:0 8px 28px #d99bc588;}
+button:active {
+    transform: scale(.96);
 }
 
 .secondary {
@@ -142,41 +163,46 @@ button:hover {
     box-shadow: none;
 }
 
+/* Page transitions */
+
 .page {
     display: none;
+    width: 100%;
 }
 
 .page.active {
     display: block;
-    animation: pageIn .7s ease;
+    animation: pageIn .55s ease;
 }
 
 @keyframes pageIn {
-    from {opacity:0;transform:translateY(20px) scale(.97);}
-    to {opacity:1;transform:translateY(0) scale(1);}
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* Readable apology letter */
+/* Letter */
 
 .letter {
+    width: 100%;
     background: #fffafd;
     border: 1px solid #edc6d9;
-    border-radius: 22px;
-    padding: 24px;
+    border-radius: 19px;
+    padding: 21px 19px;
     text-align: left;
-    margin: 22px 0;
-    box-shadow: 0 8px 25px rgba(125,65,95,.10);
-    animation: letterOpen .8s ease;
-}
-
-@keyframes letterOpen {
-    from {opacity:0;transform:translateY(20px) scale(.96);}
-    to {opacity:1;transform:translateY(0) scale(1);}
+    margin: 20px 0;
+    box-shadow: 0 8px 22px rgba(125,65,95,.09);
+    overflow-wrap: anywhere;
 }
 
 .letter p {
-    font-size: 13.5px;
-    line-height: 2;
+    font-size: 14px;
+    line-height: 1.85;
     color: #392432;
     margin-bottom: 14px;
     font-weight: 500;
@@ -192,10 +218,10 @@ button:hover {
 }
 
 .divider {
-    width: 55px;
+    width: 50px;
     height: 2px;
     background: #e8b6ce;
-    margin: 22px auto;
+    margin: 20px auto;
     border-radius: 10px;
 }
 
@@ -204,12 +230,12 @@ button:hover {
     font-style: italic;
     color: #a34e79;
     font-size: 20px;
-    margin-top: 20px;
+    margin-top: 18px;
 }
 
 .footer {
-    margin-top: 28px;
-    font-size: 10px;
+    margin-top: 25px;
+    font-size: 9px;
     letter-spacing: 2px;
     color: #ad829a;
 }
@@ -217,11 +243,11 @@ button:hover {
 .small {
     font-size: 12px;
     color: #705668;
-    margin-top: 20px;
+    margin-top: 18px;
     line-height: 1.8;
 }
 
-/* Floating hearts */
+/* Floating animations */
 
 .floating {
     position: fixed;
@@ -238,8 +264,6 @@ button:hover {
     }
 }
 
-/* Sparkles */
-
 .sparkle {
     position: fixed;
     pointer-events: none;
@@ -248,16 +272,115 @@ button:hover {
 }
 
 @keyframes twinkle {
-    0%,100% {opacity:.15;transform:scale(.7);}
-    50% {opacity:.9;transform:scale(1.3);}
+    0%,100% {
+        opacity: .15;
+        transform: scale(.7);
+    }
+    50% {
+        opacity: .8;
+        transform: scale(1.2);
+    }
 }
 
-@media(max-width:400px) {
-    .card {padding:30px 19px;}
-    h1 {font-size:28px;}
-    .letter {padding:19px;}
-    .letter p {font-size:13px;line-height:1.95;}
+/* Mobile */
+
+@media(max-width:480px) {
+
+    body {
+        align-items: flex-start;
+        padding: 18px 12px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 23px;
+        padding: 27px 17px;
+        margin: auto 0;
+    }
+
+    .top {
+        font-size: 9px;
+        letter-spacing: 2px;
+        margin-bottom: 23px;
+    }
+
+    .illustration {
+        font-size: 55px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .subtitle {
+        font-size: 13.5px;
+        line-height: 1.85;
+    }
+
+    .letter {
+        padding: 18px 16px;
+        margin: 18px 0;
+        border-radius: 17px;
+    }
+
+    .letter p {
+        font-size: 13.5px;
+        line-height: 1.85;
+        margin-bottom: 13px;
+    }
+
+    button {
+        width: 100%;
+        font-size: 13px;
+        padding: 14px 12px;
+        white-space: normal;
+    }
+
+    .signature {
+        font-size: 19px;
+    }
+
+    .footer {
+        margin-top: 22px;
+    }
 }
+
+/* Small phones */
+
+@media(max-width:350px) {
+
+    .card {
+        padding: 23px 14px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .letter {
+        padding: 15px 13px;
+    }
+
+    .letter p {
+        font-size: 13px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
 </style>
 </head>
 
@@ -430,7 +553,7 @@ I want to treat you better.
 
 <div class="divider"></div>
 
-<h1 style="font-size:26px;">
+<h1 style="font-size:25px;">
 I'm Really Sorry, Snoor.
 </h1>
 
@@ -472,11 +595,11 @@ makes you smile.
 
 </p>
 
-<div style="font-size:38px;margin:20px;">
+<div style="font-size:36px;margin:20px;">
 ♡ 🌷 ♡
 </div>
 
-<h1 style="font-size:26px;">
+<h1 style="font-size:25px;">
 I Love You, Snoor.
 </h1>
 
@@ -498,7 +621,7 @@ A LITTLE APOLOGY · MADE WITH LOVE
 
 <script>
 
-/* Page transitions */
+/* Page navigation */
 
 function showPage(n) {
 
@@ -511,18 +634,22 @@ document.getElementById('p'+n).classList.add('active');
 document.getElementById('topText').innerText =
 "A LITTLE SOMETHING FOR YOU · 0" + n;
 
-window.scrollTo({top:0,behavior:'smooth'});
+window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+});
 
 sparkle();
+
 }
 
-/* Floating hearts and sparkles */
+/* Floating sparkles */
 
 function sparkle() {
 
 const icons = ["✨","💗","♡","🌸","⭐"];
 
-for(let i=0;i<18;i++) {
+for(let i=0;i<15;i++) {
 
 let el = document.createElement('div');
 
@@ -530,7 +657,7 @@ el.className = 'floating';
 el.innerText = icons[Math.floor(Math.random()*icons.length)];
 
 el.style.left = Math.random()*100 + 'vw';
-el.style.fontSize = (14+Math.random()*20)+'px';
+el.style.fontSize = (14+Math.random()*18)+'px';
 el.style.animationDuration = (4+Math.random()*4)+'s';
 
 document.body.appendChild(el);
@@ -547,7 +674,7 @@ function flowers() {
 
 const symbols = ["🌸","🌷","💕","♡","🌹","✨"];
 
-for(let i=0;i<45;i++) {
+for(let i=0;i<35;i++) {
 
 let el = document.createElement('div');
 
@@ -555,7 +682,7 @@ el.className = 'floating';
 el.innerText = symbols[Math.floor(Math.random()*symbols.length)];
 
 el.style.left = Math.random()*100 + 'vw';
-el.style.fontSize = (16+Math.random()*23)+'px';
+el.style.fontSize = (16+Math.random()*20)+'px';
 el.style.animationDuration = (3+Math.random()*5)+'s';
 
 document.body.appendChild(el);
@@ -568,7 +695,7 @@ setTimeout(()=>el.remove(),8000);
 
 /* Background sparkles */
 
-for(let i=0;i<18;i++) {
+for(let i=0;i<12;i++) {
 
 let star = document.createElement('div');
 
@@ -577,7 +704,7 @@ star.innerText = '✦';
 
 star.style.left = Math.random()*100+'vw';
 star.style.top = Math.random()*100+'vh';
-star.style.fontSize = (8+Math.random()*12)+'px';
+star.style.fontSize = (8+Math.random()*10)+'px';
 star.style.animationDelay = Math.random()*3+'s';
 
 document.body.appendChild(star);
