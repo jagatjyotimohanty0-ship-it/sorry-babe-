@@ -4,9 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>A Little Sorry For Snoor ❤️</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -18,7 +19,7 @@
 body {
     min-height: 100vh;
     background: linear-gradient(135deg,#ffeaf1,#f8e8f5,#eae6ff);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'DM Sans',sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -26,8 +27,6 @@ body {
     overflow-x: hidden;
     color: #493342;
 }
-
-/* Background */
 
 .blob {
     position: fixed;
@@ -57,15 +56,13 @@ body {
     to { transform: translate(50px,40px) scale(1.2); }
 }
 
-/* Card */
-
 .card {
     position: relative;
     z-index: 2;
     max-width: 475px;
     width: 100%;
-    background: rgba(255,255,255,.78);
-    border: 1px solid rgba(255,255,255,.95);
+    background: rgba(255,255,255,.82);
+    border: 1px solid white;
     border-radius: 30px;
     padding: 35px 26px;
     text-align: center;
@@ -93,7 +90,6 @@ body {
     font-size: 68px;
     margin-bottom: 18px;
     animation: float 3s ease-in-out infinite;
-    filter: drop-shadow(0 8px 10px #d99bb955);
 }
 
 @keyframes float {
@@ -112,11 +108,9 @@ h1 {
 .subtitle {
     font-size: 14px;
     line-height: 1.95;
-    color: #705668;
+    color: #634a5b;
     margin-bottom: 25px;
 }
-
-/* Buttons */
 
 button {
     border: none;
@@ -148,8 +142,6 @@ button:hover {
     box-shadow: none;
 }
 
-/* Pages */
-
 .page {
     display: none;
 }
@@ -164,7 +156,7 @@ button:hover {
     to {opacity:1;transform:translateY(0) scale(1);}
 }
 
-/* Letter */
+/* Readable apology letter */
 
 .letter {
     background: #fffafd;
@@ -224,12 +216,12 @@ button:hover {
 
 .small {
     font-size: 12px;
-    color: #80687a;
+    color: #705668;
     margin-top: 20px;
     line-height: 1.8;
 }
 
-/* Floating animation */
+/* Floating hearts */
 
 .floating {
     position: fixed;
@@ -245,6 +237,8 @@ button:hover {
         opacity: 0;
     }
 }
+
+/* Sparkles */
 
 .sparkle {
     position: fixed;
@@ -300,7 +294,6 @@ Read my little letter ♡
 
 </div>
 
-
 <!-- PAGE 2 -->
 
 <div class="page" id="p2">
@@ -351,7 +344,6 @@ There's more I want to say →
 
 </div>
 
-
 <!-- PAGE 3 -->
 
 <div class="page" id="p3">
@@ -397,7 +389,6 @@ One last thing... ♡
 </button>
 
 </div>
-
 
 <!-- PAGE 4 -->
 
@@ -456,7 +447,6 @@ Take your time. ❤️
 
 </div>
 
-
 <!-- PAGE 5 -->
 
 <div class="page" id="p5">
@@ -506,7 +496,6 @@ A LITTLE APOLOGY · MADE WITH LOVE
 
 </div>
 
-
 <script>
 
 /* Page transitions */
@@ -526,7 +515,6 @@ window.scrollTo({top:0,behavior:'smooth'});
 
 sparkle();
 }
-
 
 /* Floating hearts and sparkles */
 
@@ -553,7 +541,6 @@ setTimeout(()=>el.remove(),8000);
 
 }
 
-
 /* Flower shower */
 
 function flowers() {
@@ -578,7 +565,6 @@ setTimeout(()=>el.remove(),8000);
 }
 
 }
-
 
 /* Background sparkles */
 
